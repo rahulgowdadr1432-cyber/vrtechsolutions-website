@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1b3a">
+<title>Team Login | VR Tech Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--navy:#0b1b3a;--blue:#2468e0;--gold:#d6a83d;--muted:#aebbd3;--line:#2a3b60}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font:15px/1.6 Figtree,system-ui,sans-serif;color:#edf3ff;background:radial-gradient(ellipse at 15% 10%,#1b4380 0,transparent 38%),radial-gradient(ellipse at 90% 90%,#5b4214 0,transparent 30%),#07142d;display:grid;place-items:center;padding:24px}
+.shell{width:min(100%,980px);display:grid;grid-template-columns:1fr 420px;border:1px solid #ffffff20;border-radius:26px;overflow:hidden;background:#0b1b3add;box-shadow:0 28px 90px #0008}
+.story{padding:54px;display:flex;flex-direction:column;justify-content:space-between;min-height:590px;background:linear-gradient(145deg,#102b58dd,#09172fe8)}
+.brand{font:800 17px 'Bricolage Grotesque',sans-serif;letter-spacing:.04em;color:#fff}.brand span{display:block;color:var(--gold);font:600 10px Figtree,sans-serif;letter-spacing:.19em;margin-top:4px}
+.copy{max-width:430px}.eyebrow{color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.16em;font-size:11px}.copy h1{font:800 clamp(38px,5vw,58px)/1.04 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em;margin:18px 0}.copy p,.foot{color:#b9c7e2}.foot{font-size:12px}
+.panel{padding:42px 34px;display:flex;align-items:center;background:#0c1b35}.card{width:100%}.card h2{font:800 27px 'Bricolage Grotesque',sans-serif;margin:0}.sub{color:var(--muted);font-size:13px;margin:8px 0 25px}
+label{display:block;font-weight:700;font-size:13px;margin:15px 0 7px}input{width:100%;padding:14px;border:1px solid var(--line);border-radius:11px;background:#09152b;color:#fff;font:inherit}input:focus{outline:2px solid #69a0ff;border-color:#69a0ff}
+button{width:100%;border:0;border-radius:11px;padding:14px 18px;background:var(--gold);color:#241800;font:700 15px Figtree,sans-serif;cursor:pointer;margin-top:20px}button:disabled{opacity:.6;cursor:wait}
+.msg{min-height:24px;margin-top:13px;color:#f6cf77;font-size:13px}.hint{color:#8fa2c4;font-size:12px;margin-top:16px}.hidden{display:none!important}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.logout{width:auto;margin:0;padding:9px 14px;background:transparent;color:#f2ca72;border:1px solid #6c5a31;font-size:13px}
+.task{padding:17px;margin:12px 0;border:1px solid var(--line);border-radius:14px;background:#102343}.task h3{font:700 17px 'Bricolage Grotesque',sans-serif;margin:0 0 5px}.task p{margin:7px 0;color:#b9c7e2;font-size:13px}.task select,.task textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:#09152b;color:#fff;font:inherit;margin-top:6px}.task textarea{min-height:70px;resize:vertical}.save{margin-top:10px;padding:10px;font-size:13px}.empty{padding:18px;border:1px dashed #3b4c6d;border-radius:12px;color:#b9c7e2}
+a.back{display:inline-block;margin-top:20px;color:#d9b85e;font-size:13px}
+@media(max-width:760px){body{padding:12px}.shell{grid-template-columns:1fr}.story{min-height:250px;padding:28px}.copy h1{font-size:36px;margin:10px 0}.copy p{margin:0}.foot{margin-top:22px}.panel{padding:30px 22px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<section class="story">
+<div class="brand">VR TECH SOLUTIONS<span>SMART DIGITAL SOLUTIONS</span></div>
+<div class="copy"><div class="eyebrow">Team workspace</div><h1>Your work.<br>Your progress.</h1><p>Sign in with the account created for you by the VR Tech Solutions administrator. View assigned tasks and share progress securely.</p></div>
+<div class="foot">© <span id="year"></span> VR Tech Solutions</div>
+</section>
+<section class="panel">
+<div class="card">
+<div id="loginView">
+<h2>Team Login</h2><p class="sub">Use the email and temporary password provided by your administrator.</p>
+<form id="loginForm">
+<label for="email">Work email</label><input id="email" type="email" autocomplete="username" required placeholder="name@company.com">
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required placeholder="Enter your password">
+<button id="loginBtn" type="submit">Sign in securely</button>
+</form><div id="loginMessage" class="msg" role="status" aria-live="polite"></div>
+<p class="hint">Accounts are created by the administrator. Self-registration is disabled.</p>
+</div>
+<div id="dashboard" class="hidden">
+<div class="topline"><div><h2>My assigned work</h2><p class="sub" id="signedInAs"></p></div><button class="logout" id="logoutBtn" type="button">Sign out</button></div>
+<div id="taskList"><div class="empty">Loading your tasks…</div></div>
+<div id="taskMessage" class="msg" role="status" aria-live="polite"></div>
+</div>
+<a class="back" href="/">← Back to VR Tech Solutions</a>
+</div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://ugpqkphnwivnecmjnljo.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_F9ecHqri0HHV5CmUA6jZpQ_FCWjTQo0";
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const $=id=>document.getElementById(id);
+let activeUser=null;
+$("year").textContent=new Date().getFullYear();
+function showLogin(message=""){$("loginView").classList.remove("hidden");$("dashboard").classList.add("hidden");if(message)$("loginMessage").textContent=message}
+function showDashboard(user){activeUser=user;$("loginView").classList.add("hidden");$("dashboard").classList.remove("hidden");$("signedInAs").textContent=user.email||"Signed in";loadTasks()}
+async function verifyWorker(user){
+ const {data,error}=await sb.from("user_roles").select("role").eq("user_id",user.id).maybeSingle();
+ if(error)throw new Error("We could not verify your account role. Please contact the administrator.");
+ if(String(data?.role||"").toLowerCase()!=="worker")throw new Error("This login is for team worker accounts only. Please use the correct portal.");
+}
+async function loadTasks(){
+ const host=$("taskList");host.innerHTML='<div class="empty">Loading your tasks…</div>';
+ const {data,error}=await sb.from("work_assignments").select("id,title,description,status,due_date,completion_note,created_at").order("created_at",{ascending:false});
+ if(error){host.textContent="Could not load assigned work. Please refresh or contact the administrator.";return}
+ if(!data?.length){host.innerHTML='<div class="empty">No work has been assigned yet. Check again later.</div>';return}
+ host.innerHTML=data.map(t=>'<article class="task" data-task="'+safe(t.id)+'"><h3>'+safe(t.title)+'</h3><p>'+safe(t.description||"No additional details.")+'</p><p><strong>Due:</strong> '+safe(t.due_date||"Not set")+' · <strong>Status:</strong> '+safe(t.status)+'</p><label>Update status<select data-status><option value="assigned" '+(t.status==="assigned"?"selected":"")+'>Assigned</option><option value="in_progress" '+(t.status==="in_progress"?"selected":"")+'>In progress</option><option value="completed" '+(t.status==="completed"?"selected":"")+'>Completed</option></select></label><label>Progress note<textarea data-note>'+safe(t.completion_note||"")+'</textarea></label><button class="save" type="button" data-save="'+safe(t.id)+'">Save progress</button></article>').join("");
+ host.querySelectorAll("[data-save]").forEach(btn=>btn.addEventListener("click",async()=>{
+  const card=btn.closest("[data-task]");btn.disabled=true;$("taskMessage").textContent="Saving progress…";
+  const {error}=await sb.from("work_assignments").update({status:card.querySelector("[data-status]").value,completion_note:card.querySelector("[data-note]").value,updated_at:new Date().toISOString()}).eq("id",btn.dataset.save);
+  btn.disabled=false;$("taskMessage").textContent=error?"Could not save your update. Please try again.":"Progress saved successfully.";
+ }));
+}
+function safe(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();const btn=$("loginBtn");btn.disabled=true;$("loginMessage").textContent="Signing in…";
+ try{
+  const {data,error}=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+  if(error)throw new Error("Sign-in failed. Check your email and password, then try again.");
+  await verifyWorker(data.user);showDashboard(data.user);
+ }catch(error){await sb.auth.signOut();showLogin(error.message||"Unable to sign in. Please contact the administrator.")}
+ finally{btn.disabled=false}
+});
+$("logoutBtn").addEventListener("click",async()=>{await sb.auth.signOut();activeUser=null;showLogin("You have signed out.")});
+(async()=>{
+ const {data:{session}}=await sb.auth.getSession();
+ if(session?.user){try{await verifyWorker(session.user);showDashboard(session.user)}catch{await sb.auth.signOut();showLogin("Please sign in with an active worker account.")}}
+})();
+</script>
+</body>
+</html>
