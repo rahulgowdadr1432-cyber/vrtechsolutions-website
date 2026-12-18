@@ -148,6 +148,24 @@ footer.f{background:var(--ink);color:#b9c6e4;padding:30px 0}
 @media(max-width:900px){#work .show,#work .show.rev{grid-template-columns:1fr;gap:22px}#work .show.rev>div:first-child{order:0}#work .project-visual,#work .project-visual img.artwork{min-height:220px}}
 @media(max-width:560px){#work .show{padding:18px;border-radius:21px;margin-top:22px}#work .project-brand img{width:58px;height:58px}#work .project-visual,#work .project-visual img.artwork{min-height:190px}#work .show .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){#work .show{transition:none}#work .show:hover{transform:none}}
+/* Logo selector and single-project detail panel — scoped to #work */
+#work .project-explorer{display:grid;grid-template-columns:190px minmax(0,1fr);gap:22px;align-items:start;margin-top:38px}
+#work .project-logo-list{display:grid;gap:10px;position:sticky;top:94px}
+#work .project-logo-choice{display:flex;align-items:center;gap:12px;width:100%;min-height:82px;padding:12px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--text);font:700 .9rem var(--b);text-align:left;cursor:pointer;transition:border-color .2s,background .2s,transform .2s,box-shadow .2s}
+#work .project-logo-choice:hover{transform:translateX(3px);border-color:#2468e077}
+#work .project-logo-choice.is-active{border:2px solid var(--gold);background:var(--card);box-shadow:0 10px 26px #07142f14}
+#work .project-logo-choice img,#work .project-mini-mira,#work .project-mini-arji{width:52px;height:52px;flex:0 0 52px;object-fit:contain;border-radius:14px}
+#work .project-mini-mira,#work .project-mini-arji{display:grid;place-items:center;color:#e8fbff;font:800 1.45rem var(--d);background:radial-gradient(circle at 35% 28%,#8beaff,#2774e8 42%,#101b46 78%);border:1px solid #8beaff}
+#work .project-mini-arji{background:radial-gradient(circle at 35% 28%,#a5f3fc,#2563eb 45%,#10204a 80%);font-size:1.25rem}
+#work .project-panels{min-width:0}
+#work .project-panels>.project-panel{margin-top:0}
+#work .project-panel[hidden]{display:none!important}
+#work .project-panel:not([hidden]){animation:projectPanelIn .24s ease both}
+@keyframes projectPanelIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){#work .project-explorer{grid-template-columns:1fr;gap:14px}#work .project-logo-list{position:static;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#work .project-logo-choice{min-height:82px;flex-direction:column;justify-content:center;gap:5px;padding:8px;text-align:center;font-size:.75rem}#work .project-logo-choice img,#work .project-mini-mira,#work .project-mini-arji{width:42px;height:42px;flex-basis:42px}}
+@media(max-width:560px){#work .project-logo-list{grid-template-columns:repeat(2,minmax(0,1fr))}#work .project-logo-choice{min-height:72px;flex-direction:row;justify-content:flex-start;text-align:left;font-size:.82rem}#work .project-logo-choice img,#work .project-mini-mira,#work .project-mini-arji{width:44px;height:44px;flex-basis:44px}}
+@media(prefers-reduced-motion:reduce){#work .project-panel:not([hidden]){animation:none}}
+
 
 .mira-logo{width:76px;height:76px;flex:0 0 76px;border-radius:50%;display:grid;place-items:center;color:#e8fbff;font:800 2rem var(--d);background:radial-gradient(circle at 35% 28%,#8beaff,#2774e8 42%,#101b46 78%);border:1px solid #8beaff;box-shadow:0 0 28px #36bff477,0 0 0 7px #36bff41c}.mira-visual{background:radial-gradient(circle at 50% 45%,#1c4c9a,#0b1530 72%);min-height:340px}.mira-scene{min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#dffaff;text-align:center}.mira-orb{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;font:800 3rem var(--d);color:#fff;background:radial-gradient(circle at 32% 25%,#a5f3fc,#3989ff 38%,#312e81 72%,#10152e);border:2px solid #9cecff;box-shadow:0 0 30px #67e8f988,0 0 85px #4f46e566,inset 0 0 30px #fff5}.mira-scene strong{font:800 .9rem var(--d);letter-spacing:.28em;color:#8beaff}.mira-scene small{color:#b9c6e4}.mira-wave{height:28px;display:flex;align-items:center;gap:5px}.mira-wave i{display:block;width:4px;height:10px;border-radius:9px;background:#67e8f9;animation:miraWave 1s ease-in-out infinite alternate}.mira-wave i:nth-child(2n){animation-delay:.2s}.mira-wave i:nth-child(3n){animation-delay:.4s}@keyframes miraWave{to{height:26px;opacity:.55}}
 </style>
@@ -193,17 +211,25 @@ footer.f{background:var(--ink);color:#b9c6e4;padding:30px 0}
 <div class="steps"><div><h3>Discover</h3><p>We learn about your business, customers and goals.</p></div><div><h3>Plan</h3><p>We agree on the right scope, content and direction.</p></div><div><h3>Build</h3><p>We create and refine a responsive digital experience.</p></div><div><h3>Support</h3><p>We discuss useful next steps and improvements.</p></div></div></div></section>
 
 <section class="sec" id="work"><div class="w"><h2>Our Products &amp; Platforms</h2><p class="lead">Explore the digital products and platforms created by VR Tech Solutions.</p>
-<div class="show"><div><div class="project-brand"><img src="assets/lifora-logo.svg" alt="LIFORA app logo" width="76" height="76"><div><h3>LIFORA</h3><p>Your Life. Organized.</p></div></div><p>Your personal life organizer. Keep documents, bills, payments, income, expenses, reminders and family records in one place.</p><div class="chips"><span>Personal Organizer</span><span>Documents</span><span>Payments</span><span>Reminders</span><span>Family Records</span></div><p style="margin-top:18px"><a class="btn gold" href="https://lifora.vrtechsolutions24.in/" target="_blank" rel="noopener noreferrer">Visit LIFORA Website ↗</a></p></div>
+<div class="project-explorer" aria-label="Choose a product">
+  <div class="project-logo-list" role="group" aria-label="Project logos">
+    <button class="project-logo-choice is-active" type="button" data-project-target="lifora-panel" aria-controls="lifora-panel" aria-pressed="true"><img src="assets/lifora-logo.svg" alt=""><span>LIFORA</span></button>
+    <button class="project-logo-choice" type="button" data-project-target="aivora-panel" aria-controls="aivora-panel" aria-pressed="false"><img src="assets/aivora-logo.svg" alt=""><span>AIVORA</span></button>
+    <button class="project-logo-choice" type="button" data-project-target="mira-panel" aria-controls="mira-panel" aria-pressed="false"><span class="project-mini-mira" aria-hidden="true">M</span><span>MIRA</span></button>
+    <button class="project-logo-choice" type="button" data-project-target="arjimitra-panel" aria-controls="arjimitra-panel" aria-pressed="false"><span class="project-mini-arji" aria-hidden="true">ಅ</span><span>ARJIMITRA</span></button>
+  </div>
+  <div class="project-panels">
+<div class="show project-panel" id="lifora-panel"><div><div class="project-brand"><img src="assets/lifora-logo.svg" alt="LIFORA app logo" width="76" height="76"><div><h3>LIFORA</h3><p>Your Life. Organized.</p></div></div><p>Your personal life organizer. Keep documents, bills, payments, income, expenses, reminders and family records in one place.</p><div class="chips"><span>Personal Organizer</span><span>Documents</span><span>Payments</span><span>Reminders</span><span>Family Records</span></div><p style="margin-top:18px"><a class="btn gold" href="https://lifora.vrtechsolutions24.in/" target="_blank" rel="noopener noreferrer">Visit LIFORA Website ↗</a></p></div>
 <div class="project-visual"><img class="artwork" src="assets/lifora-project-art.svg" alt="LIFORA golden lotus inspired digital artwork"><span class="visual-caption">Personal life, beautifully organized</span></div></div>
-<div class="show rev"><div><div class="project-brand"><img src="assets/aivora-logo.svg" alt="AIVORA app logo" width="76" height="76"><div><h3>AIVORA <span class="pill">Android App</span></h3><p>Your Intelligence Universe</p></div></div><p>An AI-powered Android app for learning, thinking and everyday productivity, in Kannada and English.</p><div class="chips"><span>AI Chat</span><span>Kannada Voice Assistant</span><span>Quiz &amp; Flashcards</span><span>Study Reminders</span><span>Memory Vault</span><span>Voice Studio</span><span>PDF Preview</span><span>Cloud Backup</span><span>Offline Mode</span><span>Mission Planner</span></div><p style="margin-top:18px"><a class="btn gold" href="https://aivora.vrtechsolutions24.in/" target="_blank" rel="noopener noreferrer">Visit AIVORA Website ↗</a></p></div>
+<div class="show rev project-panel" id="aivora-panel" hidden><div><div class="project-brand"><img src="assets/aivora-logo.svg" alt="AIVORA app logo" width="76" height="76"><div><h3>AIVORA <span class="pill">Android App</span></h3><p>Your Intelligence Universe</p></div></div><p>An AI-powered Android app for learning, thinking and everyday productivity, in Kannada and English.</p><div class="chips"><span>AI Chat</span><span>Kannada Voice Assistant</span><span>Quiz &amp; Flashcards</span><span>Study Reminders</span><span>Memory Vault</span><span>Voice Studio</span><span>PDF Preview</span><span>Cloud Backup</span><span>Offline Mode</span><span>Mission Planner</span></div><p style="margin-top:18px"><a class="btn gold" href="https://aivora.vrtechsolutions24.in/" target="_blank" rel="noopener noreferrer">Visit AIVORA Website ↗</a></p></div>
 <div class="project-visual"><img class="artwork" src="assets/aivora-project-art.svg" alt="AIVORA futuristic AI brain and learning inspired digital artwork"><span class="visual-caption">AI-powered learning in Kannada &amp; English</span></div></div>
-<div class="show" id="mira-project"><div>
+<div class="show project-panel" id="mira-panel" hidden><div>
 <div class="project-brand"><div class="mira-logo" aria-hidden="true">M</div><div><h3>MIRA <span class="pill">Android App</span></h3><p id="miraTagline">Your Personal Intelligence Companion</p></div></div>
 <p id="miraDescription">An independent personal AI assistant designed for natural Kannada and Indian English conversations, voice interaction, useful phone actions and everyday productivity.</p>
 <div class="chips"><span>Hey MIRA · Experimental</span><span>Kannada + Indian English</span><span>Indian Female Voice</span><span>AI Conversations</span><span>Offline Commands</span><span>Privacy Controls</span></div>
 
 </div><div class="project-visual mira-visual"><div class="mira-scene"><div class="mira-orb">M</div><div class="mira-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><strong>HEY MIRA</strong><small>Your Personal Intelligence Companion</small></div><span class="visual-caption">Voice-first AI · Android</span></div></div>
-<div class="show" id="arjimitra-project">
+<div class="show project-panel" id="arjimitra-panel" hidden>
 <div>
 <div class="project-brand"><div class="mira-logo" aria-hidden="true" style="background:radial-gradient(circle at 35% 28%,#a5f3fc,#2563eb 45%,#10204a 80%);font-size:1.25rem">ಅ</div><div><h3>ARJIMITRA <span class="pill">Web Platform</span></h3><p>Your Application. Your Rights. Your Guidance.</p></div></div>
 <p>A bilingual Kannada + English citizen guidance platform designed to help people understand Karnataka government services, scholarships, exams, application status and rejection-related next steps.</p>
@@ -214,6 +240,7 @@ footer.f{background:var(--ink);color:#b9c6e4;padding:30px 0}
 </div>
 <div class="project-visual mira-visual" style="background:radial-gradient(circle at 50% 45%,#164e9a,#07142f 74%)">
 <div class="mira-scene"><div class="mira-orb" style="background:radial-gradient(circle at 32% 25%,#a5f3fc,#2563eb 42%,#172554 78%)">ಅ</div><strong>ARJIMITRA</strong><small>Citizen Guidance · Karnataka</small></div><span class="visual-caption">Your Application. Your Rights. Your Guidance.</span>
+</div>
 </div>
 </div>
 
@@ -258,6 +285,21 @@ async function loadMiraProject(){
  }catch(error){console.info('MIRA public project details are using the published fallback.',error)}
 }
 loadMiraProject();
+const projectExplorer=document.querySelector('#work .project-explorer');
+if(projectExplorer){
+ const projectButtons=projectExplorer.querySelectorAll('[data-project-target]');
+ const projectPanels=projectExplorer.querySelectorAll('.project-panel');
+ projectButtons.forEach(button=>button.addEventListener('click',()=>{
+  const target=button.getAttribute('data-project-target');
+  projectButtons.forEach(item=>{
+   const active=item===button;
+   item.classList.toggle('is-active',active);
+   item.setAttribute('aria-pressed',String(active));
+  });
+  projectPanels.forEach(panel=>{panel.hidden=panel.id!==target});
+ }));
+}
+
 document.getElementById('enquiryForm').addEventListener('submit',async ev=>{ev.preventDefault();
 const form=ev.currentTarget,status=document.getElementById('formStatus'),button=form.querySelector('button[type="submit"]'),
 name=document.getElementById('name').value.trim(),phone=document.getElementById('phone').value.trim(),
