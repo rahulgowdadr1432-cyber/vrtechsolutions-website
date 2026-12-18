@@ -126,6 +126,29 @@ footer.f{background:var(--ink);color:#b9c6e4;padding:30px 0}
 @media(max-width:560px){.bento,.steps{grid-template-columns:1fr}.big{grid-column:auto;grid-row:auto;min-height:260px}.sec{padding:68px 0}.nav img{height:36px}.wa{padding:12px 16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
+/* Refined product showcase — scoped only to the projects section */
+#work{position:relative;isolation:isolate}
+#work:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 12% 18%,#2468e00b,transparent 48%),radial-gradient(ellipse at 90% 78%,#d6a83d0d,transparent 44%)}
+#work .show{position:relative;grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);gap:clamp(24px,4vw,54px);margin-top:30px;padding:clamp(22px,3.5vw,38px);border:1px solid var(--line);border-radius:28px;background:var(--card);box-shadow:0 16px 42px #07142f0b;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+#work .show:hover{transform:translateY(-3px);border-color:#2468e055;box-shadow:0 22px 48px #07142f16}
+#work .show.rev{grid-template-columns:minmax(280px,.95fr) minmax(0,1.05fr)}
+#work .show.rev>div:first-child{order:2}
+#work .show>div:first-child>p:not(.project-brand p){max-width:58ch}
+#work .project-brand{gap:14px;margin-bottom:16px}
+#work .project-brand img{width:68px;height:68px}
+#work .project-brand h3{font-size:clamp(1.8rem,3vw,2.35rem);letter-spacing:-.035em}
+#work .project-brand p{font-size:.9rem;color:var(--muted);margin-top:4px}
+#work .chips{gap:7px;margin-top:18px}
+#work .chips span{font-size:.78rem;padding:6px 11px;background:var(--bg)}
+#work .project-visual{min-height:250px;border-radius:20px;box-shadow:0 14px 34px #07142f18}
+#work .project-visual img.artwork{height:100%;min-height:250px;object-fit:cover}
+#work .project-visual .visual-caption{left:14px;bottom:14px;font-size:.75rem}
+#work .show .btn{margin-top:2px;box-shadow:0 7px 18px #d6a83d30}
+#work .cta{margin-top:48px}
+@media(max-width:900px){#work .show,#work .show.rev{grid-template-columns:1fr;gap:22px}#work .show.rev>div:first-child{order:0}#work .project-visual,#work .project-visual img.artwork{min-height:220px}}
+@media(max-width:560px){#work .show{padding:18px;border-radius:21px;margin-top:22px}#work .project-brand img{width:58px;height:58px}#work .project-visual,#work .project-visual img.artwork{min-height:190px}#work .show .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){#work .show{transition:none}#work .show:hover{transform:none}}
+
 .mira-logo{width:76px;height:76px;flex:0 0 76px;border-radius:50%;display:grid;place-items:center;color:#e8fbff;font:800 2rem var(--d);background:radial-gradient(circle at 35% 28%,#8beaff,#2774e8 42%,#101b46 78%);border:1px solid #8beaff;box-shadow:0 0 28px #36bff477,0 0 0 7px #36bff41c}.mira-visual{background:radial-gradient(circle at 50% 45%,#1c4c9a,#0b1530 72%);min-height:340px}.mira-scene{min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#dffaff;text-align:center}.mira-orb{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;font:800 3rem var(--d);color:#fff;background:radial-gradient(circle at 32% 25%,#a5f3fc,#3989ff 38%,#312e81 72%,#10152e);border:2px solid #9cecff;box-shadow:0 0 30px #67e8f988,0 0 85px #4f46e566,inset 0 0 30px #fff5}.mira-scene strong{font:800 .9rem var(--d);letter-spacing:.28em;color:#8beaff}.mira-scene small{color:#b9c6e4}.mira-wave{height:28px;display:flex;align-items:center;gap:5px}.mira-wave i{display:block;width:4px;height:10px;border-radius:9px;background:#67e8f9;animation:miraWave 1s ease-in-out infinite alternate}.mira-wave i:nth-child(2n){animation-delay:.2s}.mira-wave i:nth-child(3n){animation-delay:.4s}@keyframes miraWave{to{height:26px;opacity:.55}}
 </style>
 </head>
@@ -169,7 +192,7 @@ footer.f{background:var(--ink);color:#b9c6e4;padding:30px 0}
 <section class="sec band"><div class="w"><h2>From idea to launch in four steps</h2><p class="lead">Organized, collaborative and focused on your requirements.</p>
 <div class="steps"><div><h3>Discover</h3><p>We learn about your business, customers and goals.</p></div><div><h3>Plan</h3><p>We agree on the right scope, content and direction.</p></div><div><h3>Build</h3><p>We create and refine a responsive digital experience.</p></div><div><h3>Support</h3><p>We discuss useful next steps and improvements.</p></div></div></div></section>
 
-<section class="sec" id="work"><div class="w"><h2>Our apps</h2><p class="lead">Our own products, from the same team that can build yours.</p>
+<section class="sec" id="work"><div class="w"><h2>Our Products &amp; Platforms</h2><p class="lead">Explore the digital products and platforms created by VR Tech Solutions.</p>
 <div class="show"><div><div class="project-brand"><img src="assets/lifora-logo.svg" alt="LIFORA app logo" width="76" height="76"><div><h3>LIFORA</h3><p>Your Life. Organized.</p></div></div><p>Your personal life organizer. Keep documents, bills, payments, income, expenses, reminders and family records in one place.</p><div class="chips"><span>Personal Organizer</span><span>Documents</span><span>Payments</span><span>Reminders</span><span>Family Records</span></div><p style="margin-top:18px"><a class="btn gold" href="https://lifora.vrtechsolutions24.in/" target="_blank" rel="noopener noreferrer">Visit LIFORA Website ↗</a></p></div>
 <div class="project-visual"><img class="artwork" src="assets/lifora-project-art.svg" alt="LIFORA golden lotus inspired digital artwork"><span class="visual-caption">Personal life, beautifully organized</span></div></div>
 <div class="show rev"><div><div class="project-brand"><img src="assets/aivora-logo.svg" alt="AIVORA app logo" width="76" height="76"><div><h3>AIVORA <span class="pill">Android App</span></h3><p>Your Intelligence Universe</p></div></div><p>An AI-powered Android app for learning, thinking and everyday productivity, in Kannada and English.</p><div class="chips"><span>AI Chat</span><span>Kannada Voice Assistant</span><span>Quiz &amp; Flashcards</span><span>Study Reminders</span><span>Memory Vault</span><span>Voice Studio</span><span>PDF Preview</span><span>Cloud Backup</span><span>Offline Mode</span><span>Mission Planner</span></div><p style="margin-top:18px"><a class="btn gold" href="https://aivora.vrtechsolutions24.in/" target="_blank" rel="noopener noreferrer">Visit AIVORA Website ↗</a></p></div>
