@@ -175,7 +175,7 @@ footer.f{background:var(--ink);color:#b9c6e4;padding:30px 0}
 <div class="show rev"><div><div class="project-brand"><img src="assets/aivora-logo.svg" alt="AIVORA app logo" width="76" height="76"><div><h3>AIVORA <span class="pill">Android App</span></h3><p>Your Intelligence Universe</p></div></div><p>An AI-powered Android app for learning, thinking and everyday productivity, in Kannada and English.</p><div class="chips"><span>AI Chat</span><span>Kannada Voice Assistant</span><span>Quiz &amp; Flashcards</span><span>Study Reminders</span><span>Memory Vault</span><span>Voice Studio</span><span>PDF Preview</span><span>Cloud Backup</span><span>Offline Mode</span><span>Mission Planner</span></div></div>
 <div class="project-visual"><img class="artwork" src="assets/aivora-project-art.svg" alt="AIVORA futuristic AI brain and learning inspired digital artwork"><span class="visual-caption">AI-powered learning in Kannada &amp; English</span></div></div>
 <div class="show" id="mira-project"><div>
-<div class="project-brand"><div class="mira-logo" aria-hidden="true">M</div><div><h3>MIRA <span class="pill">Android App</span></h3><p id="miraTagline">Your Personal Intelligence Companion</p><span class="pill" id="miraStatus">In Development</span></div></div>
+<div class="project-brand"><div class="mira-logo" aria-hidden="true">M</div><div><h3>MIRA <span class="pill">Android App</span></h3><p id="miraTagline">Your Personal Intelligence Companion</p></div></div>
 <p id="miraDescription">An independent personal AI assistant designed for natural Kannada and Indian English conversations, voice interaction, useful phone actions and everyday productivity.</p>
 <div class="chips"><span>Hey MIRA · Experimental</span><span>Kannada + Indian English</span><span>Indian Female Voice</span><span>AI Conversations</span><span>Offline Commands</span><span>Privacy Controls</span></div>
 <a class="btn gold" href="#mira-details" style="margin-top:22px">View Project</a>
@@ -224,8 +224,7 @@ async function loadMiraProject(){
   const catalogClient=window.supabase.createClient('https://ugpqkphnwivnecmjnljo.supabase.co','sb_publishable_F9ecHqri0HHV5CmUA6jZpQ_FCWjTQo0');
   const {data,error}=await catalogClient.from('projects').select('project_name,status,project_code,category,platform,technology,languages,tagline,description,priority,progress,is_public').eq('project_code','MIRA-001').eq('is_public',true).maybeSingle();
   if(error||!data)return;
-  const status=document.getElementById('miraStatus'),tagline=document.getElementById('miraTagline'),description=document.getElementById('miraDescription');
-  if(status)status.textContent=data.status||'In Development';
+  const tagline=document.getElementById('miraTagline'),description=document.getElementById('miraDescription');
   if(tagline)tagline.textContent=data.tagline||'Your Personal Intelligence Companion';
   if(description)description.textContent=data.description||'An independent Android personal AI assistant from VR Tech Solutions.';
  }catch(error){console.info('MIRA public project details are using the published fallback.',error)}
