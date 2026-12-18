@@ -145,6 +145,10 @@ footer.f{background:var(--ink);color:#b9c6e4;padding:30px 0}
 #work .project-visual .visual-caption{left:14px;bottom:14px;font-size:.75rem}
 #work .show .btn{margin-top:2px;box-shadow:0 7px 18px #d6a83d30}
 #work .cta{margin-top:48px}
+/* Compact CTA button — only the Your project next call-to-action */
+#work .cta .btn{min-height:38px;padding:0 16px;border-radius:10px;font-size:.88rem;letter-spacing:.01em;box-shadow:0 5px 14px #d6a83d26;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+#work .cta .btn:hover{transform:translateY(-2px);background:#e5bd59;box-shadow:0 8px 20px #d6a83d45}
+@media(max-width:560px){#work .cta{padding:24px}#work .cta .btn{width:auto;min-height:36px;padding:0 14px;font-size:.84rem}}
 @media(max-width:900px){#work .show,#work .show.rev{grid-template-columns:1fr;gap:22px}#work .show.rev>div:first-child{order:0}#work .project-visual,#work .project-visual img.artwork{min-height:220px}}
 @media(max-width:560px){#work .show{padding:18px;border-radius:21px;margin-top:22px}#work .project-brand img{width:58px;height:58px}#work .project-visual,#work .project-visual img.artwork{min-height:190px}#work .show .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){#work .show{transition:none}#work .show:hover{transform:none}}
