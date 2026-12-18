@@ -125,6 +125,8 @@ footer.f{background:var(--ink);color:#b9c6e4;padding:30px 0}
 @media(max-width:900px){.hg,.why,.cg{grid-template-columns:1fr}.bento{grid-template-columns:1fr 1fr}.price,.work{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr;gap:28px}.links{display:none}.fd{grid-template-columns:1fr}}
 @media(max-width:560px){.bento,.steps{grid-template-columns:1fr}.big{grid-column:auto;grid-row:auto;min-height:260px}.sec{padding:68px 0}.nav img{height:36px}.wa{padding:12px 16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.mira-logo{width:76px;height:76px;flex:0 0 76px;border-radius:50%;display:grid;place-items:center;color:#e8fbff;font:800 2rem var(--d);background:radial-gradient(circle at 35% 28%,#8beaff,#2774e8 42%,#101b46 78%);border:1px solid #8beaff;box-shadow:0 0 28px #36bff477,0 0 0 7px #36bff41c}.mira-visual{background:radial-gradient(circle at 50% 45%,#1c4c9a,#0b1530 72%);min-height:340px}.mira-scene{min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#dffaff;text-align:center}.mira-orb{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;font:800 3rem var(--d);color:#fff;background:radial-gradient(circle at 32% 25%,#a5f3fc,#3989ff 38%,#312e81 72%,#10152e);border:2px solid #9cecff;box-shadow:0 0 30px #67e8f988,0 0 85px #4f46e566,inset 0 0 30px #fff5}.mira-scene strong{font:800 .9rem var(--d);letter-spacing:.28em;color:#8beaff}.mira-scene small{color:#b9c6e4}.mira-wave{height:28px;display:flex;align-items:center;gap:5px}.mira-wave i{display:block;width:4px;height:10px;border-radius:9px;background:#67e8f9;animation:miraWave 1s ease-in-out infinite alternate}.mira-wave i:nth-child(2n){animation-delay:.2s}.mira-wave i:nth-child(3n){animation-delay:.4s}@keyframes miraWave{to{height:26px;opacity:.55}}#mira-details{scroll-margin-top:90px}#mira-details p{color:var(--muted);margin-top:10px}
 </style>
 </head>
 <body>
@@ -172,6 +174,21 @@ footer.f{background:var(--ink);color:#b9c6e4;padding:30px 0}
 <div class="project-visual"><img class="artwork" src="assets/lifora-project-art.svg" alt="LIFORA golden lotus inspired digital artwork"><span class="visual-caption">Personal life, beautifully organized</span></div></div>
 <div class="show rev"><div><div class="project-brand"><img src="assets/aivora-logo.svg" alt="AIVORA app logo" width="76" height="76"><div><h3>AIVORA <span class="pill">Android App</span></h3><p>Your Intelligence Universe</p></div></div><p>An AI-powered Android app for learning, thinking and everyday productivity, in Kannada and English.</p><div class="chips"><span>AI Chat</span><span>Kannada Voice Assistant</span><span>Quiz &amp; Flashcards</span><span>Study Reminders</span><span>Memory Vault</span><span>Voice Studio</span><span>PDF Preview</span><span>Cloud Backup</span><span>Offline Mode</span><span>Mission Planner</span></div></div>
 <div class="project-visual"><img class="artwork" src="assets/aivora-project-art.svg" alt="AIVORA futuristic AI brain and learning inspired digital artwork"><span class="visual-caption">AI-powered learning in Kannada &amp; English</span></div></div>
+<div class="show" id="mira-project"><div>
+<div class="project-brand"><div class="mira-logo" aria-hidden="true">M</div><div><h3>MIRA <span class="pill">Android App</span></h3><p id="miraTagline">Your Personal Intelligence Companion</p><span class="pill" id="miraStatus">In Development</span></div></div>
+<p id="miraDescription">An independent personal AI assistant designed for natural Kannada and Indian English conversations, voice interaction, useful phone actions and everyday productivity.</p>
+<div class="chips"><span>Hey MIRA · Experimental</span><span>Kannada + Indian English</span><span>Indian Female Voice</span><span>AI Conversations</span><span>Offline Commands</span><span>Privacy Controls</span></div>
+<a class="btn gold" href="#mira-details" style="margin-top:22px">View Project</a>
+</div><div class="project-visual mira-visual"><div class="mira-scene"><div class="mira-orb">M</div><div class="mira-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><strong>HEY MIRA</strong><small>Your Personal Intelligence Companion</small></div><span class="visual-caption">Voice-first AI · Android</span></div></div>
+<div class="card" id="mira-details" style="margin-top:28px">
+<h3>MIRA – Personal AI Assistant</h3>
+<p> MIRA is a standalone Android application from VR Tech Solutions. It is separate from AIVORA Student App and focuses on personal assistance rather than student learning.</p>
+<div class="chips"><span>Kotlin</span><span>Jetpack Compose</span><span>Firebase AI Logic</span><span>Firebase App Check</span><span>Room + DataStore</span><span>Firestore backup</span><span>Speech Recognition</span><span>Text-to-Speech</span></div>
+<p style="margin-top:18px"><strong>Voice and language:</strong> Tap-to-talk, Kannada (kn-IN), Indian English (en-IN), and natural Indian female text-to-speech. The “Hey MIRA” background wake phrase is experimental and still requires physical-device verification.</p>
+<p style="margin-top:10px"><strong>Assistant capabilities:</strong> AI chat, recent conversations, Notes, Reminders, Memory, Quick Actions, offline commands and calculator, plus confirmation-gated phone actions such as calls and SMS intents.</p>
+<p style="margin-top:10px"><strong>Privacy:</strong> Local history and settings are stored on-device. Optional cloud backup is gated behind Google Sign-In. Sensitive credentials such as OTPs, passwords and card details are blocked from assistant handling.</p>
+<p style="margin-top:18px;font-weight:700">Powered by VR Tech Solutions</p>
+</div>
 <div class="cta"><div><h3>Your project next</h3><p>Websites, apps and business tools, planned around your goals.</p></div><a class="btn gold" href="#contact">Start a conversation</a></div>
 </div></section>
 
@@ -202,6 +219,18 @@ const tt=document.getElementById('tt'),root=document.documentElement;
 function setT(d){root.dataset.theme=d?'dark':'light';tt.textContent=d?'☀':'☾'}
 try{setT(localStorage.getItem('vrTheme')==='dark')}catch(e){}
 tt.addEventListener('click',()=>{const d=root.dataset.theme!=='dark';setT(d);try{localStorage.setItem('vrTheme',d?'dark':'light')}catch(e){}});
+async function loadMiraProject(){
+ try{
+  const catalogClient=window.supabase.createClient('https://ugpqkphnwivnecmjnljo.supabase.co','sb_publishable_F9ecHqri0HHV5CmUA6jZpQ_FCWjTQo0');
+  const {data,error}=await catalogClient.from('projects').select('project_name,status,project_code,category,platform,technology,languages,tagline,description,priority,progress,is_public').eq('project_code','MIRA-001').eq('is_public',true).maybeSingle();
+  if(error||!data)return;
+  const status=document.getElementById('miraStatus'),tagline=document.getElementById('miraTagline'),description=document.getElementById('miraDescription');
+  if(status)status.textContent=data.status||'In Development';
+  if(tagline)tagline.textContent=data.tagline||'Your Personal Intelligence Companion';
+  if(description)description.textContent=data.description||'An independent Android personal AI assistant from VR Tech Solutions.';
+ }catch(error){console.info('MIRA public project details are using the published fallback.',error)}
+}
+loadMiraProject();
 document.getElementById('enquiryForm').addEventListener('submit',async ev=>{ev.preventDefault();
 const form=ev.currentTarget,status=document.getElementById('formStatus'),button=form.querySelector('button[type="submit"]'),
 name=document.getElementById('name').value.trim(),phone=document.getElementById('phone').value.trim(),
