@@ -154,6 +154,8 @@ footer.f{background:var(--ink);color:#b9c6e4;padding:30px 0}
 @media(prefers-reduced-motion:reduce){#work .show{transition:none}#work .show:hover{transform:none}}
 /* Logo selector and single-project detail panel — scoped to #work */
 #work .project-explorer{display:grid;grid-template-columns:190px minmax(0,1fr);gap:22px;align-items:start;margin-top:38px}
+/* Keep the project CTA full-width below both explorer columns. */
+#work .project-explorer>.cta{grid-column:1/-1;width:100%;min-width:0}
 #work .project-logo-list{display:grid;gap:10px;position:static}
 #work .project-logo-choice{display:flex;align-items:center;gap:12px;width:100%;min-height:82px;padding:12px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--text);font:700 .9rem var(--b);text-align:left;cursor:pointer;transition:border-color .2s,background .2s,transform .2s,box-shadow .2s}
 #work .project-logo-choice:hover{transform:translateX(3px);border-color:#2468e077}
