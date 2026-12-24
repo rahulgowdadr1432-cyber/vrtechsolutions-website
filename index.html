@@ -173,6 +173,7 @@ footer.f{background:var(--ink);color:#b9c6e4;padding:30px 0}
 @media(prefers-reduced-motion:reduce){#work .project-panel:not([hidden]){animation:none}}
 
 
+.project-mini-cloud{width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;border-radius:14px;color:#e6fbff;font:800 .85rem var(--d);letter-spacing:.04em;background:radial-gradient(circle at 30% 25%,#67e8f9,#2563eb 48%,#10204a 82%);border:1px solid #8beaff;box-shadow:0 0 20px #36bff433}.project-cloud-mark{width:76px;height:76px;flex-basis:76px;border-radius:20px;font-size:1.05rem}.cloud-project-visual{background:radial-gradient(circle at 50% 42%,#164e9a,#07142f 74%);min-height:340px}.cloud-project-scene{min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#dffaff;text-align:center}.cloud-project-orb{width:132px;height:132px;border-radius:34px;display:grid;place-items:center;color:#fff;font:800 2rem var(--d);background:radial-gradient(circle at 30% 25%,#a5f3fc,#2563eb 48%,#172554 82%);border:2px solid #9cecff;box-shadow:0 0 30px #67e8f988,0 0 75px #4f46e566}.cloud-project-scene strong{font:800 .9rem var(--d);letter-spacing:.2em;color:#8beaff}.cloud-project-scene small{color:#b9c6e4}.cloud-project-flow{display:flex;align-items:center;gap:10px}.cloud-project-flow span{padding:6px 10px;border:1px solid #5873a8;border-radius:8px;background:#ffffff12;font-size:.75rem;font-weight:700}.cloud-project-flow b{color:#f4c96b}@media(max-width:560px){#work .project-logo-choice .project-mini-cloud{width:44px;height:44px;flex-basis:44px}.project-cloud-mark{width:58px;height:58px;flex-basis:58px}}
 .mira-logo{width:76px;height:76px;flex:0 0 76px;border-radius:50%;display:grid;place-items:center;color:#e8fbff;font:800 2rem var(--d);background:radial-gradient(circle at 35% 28%,#8beaff,#2774e8 42%,#101b46 78%);border:1px solid #8beaff;box-shadow:0 0 28px #36bff477,0 0 0 7px #36bff41c}.mira-visual{background:radial-gradient(circle at 50% 45%,#1c4c9a,#0b1530 72%);min-height:340px}.mira-scene{min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#dffaff;text-align:center}.mira-orb{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;font:800 3rem var(--d);color:#fff;background:radial-gradient(circle at 32% 25%,#a5f3fc,#3989ff 38%,#312e81 72%,#10152e);border:2px solid #9cecff;box-shadow:0 0 30px #67e8f988,0 0 85px #4f46e566,inset 0 0 30px #fff5}.mira-scene strong{font:800 .9rem var(--d);letter-spacing:.28em;color:#8beaff}.mira-scene small{color:#b9c6e4}.mira-wave{height:28px;display:flex;align-items:center;gap:5px}.mira-wave i{display:block;width:4px;height:10px;border-radius:9px;background:#67e8f9;animation:miraWave 1s ease-in-out infinite alternate}.mira-wave i:nth-child(2n){animation-delay:.2s}.mira-wave i:nth-child(3n){animation-delay:.4s}@keyframes miraWave{to{height:26px;opacity:.55}}
 </style>
 </head>
@@ -223,6 +224,7 @@ footer.f{background:var(--ink);color:#b9c6e4;padding:30px 0}
     <button class="project-logo-choice" type="button" data-project-target="aivora-panel" aria-controls="aivora-panel" aria-pressed="false"><img src="assets/aivora-logo.svg" alt=""><span>AIVORA</span></button>
     
     <button class="project-logo-choice" type="button" data-project-target="arjimitra-panel" aria-controls="arjimitra-panel" aria-pressed="false"><span class="project-mini-arji" aria-hidden="true">ಅ</span><span>ARJIMITRA</span></button>
+    <button class="project-logo-choice" type="button" data-project-target="vraicloud-panel" aria-controls="vraicloud-panel" aria-pressed="false"><span class="project-mini-cloud" aria-hidden="true">API</span><span>VR AI CLOUD</span></button>
   </div>
   <div class="project-panels">
 <div class="show project-panel" id="lifora-panel"><div><div class="project-brand"><img src="assets/lifora-logo.svg" alt="LIFORA app logo" width="76" height="76"><div><h3>LIFORA</h3><p>Your Life. Organized.</p></div></div><p>Your personal life organizer. Keep documents, bills, payments, income, expenses, reminders and family records in one place.</p><div class="chips"><span>Personal Organizer</span><span>Documents</span><span>Payments</span><span>Reminders</span><span>Family Records</span></div><p style="margin-top:18px"><a class="btn gold" href="https://lifora.vrtechsolutions24.in/" target="_blank" rel="noopener noreferrer">Visit LIFORA Website ↗</a></p></div>
@@ -241,6 +243,17 @@ footer.f{background:var(--ink);color:#b9c6e4;padding:30px 0}
 <div class="project-visual mira-visual" style="background:radial-gradient(circle at 50% 45%,#164e9a,#07142f 74%)">
 <div class="mira-scene"><div class="mira-orb" style="background:radial-gradient(circle at 32% 25%,#a5f3fc,#2563eb 42%,#172554 78%)">ಅ</div><strong>ARJIMITRA</strong><small>Citizen Guidance · Karnataka</small></div><span class="visual-caption">Your Application. Your Rights. Your Guidance.</span>
 </div>
+</div>
+<div class="show rev project-panel" id="vraicloud-panel" hidden>
+<div>
+<div class="project-brand"><div class="project-mini-cloud project-cloud-mark" aria-hidden="true">API</div><div><h3>VR AI CLOUD API <span class="pill">API Platform</span></h3><p>Our AI backend infrastructure</p></div></div>
+<p>VR AI Cloud API is the backend infrastructure developed by VR Tech Solutions to connect applications with AI capabilities and supporting backend services. It provides an integration layer for products such as AIVORA.</p>
+<div class="chips"><span>AI Integration</span><span>Backend API</span><span>Application Connectivity</span><span>API Key System</span><span>Usage Controls</span><span>Developer Integration</span></div>
+<p style="margin-top:18px"><a class="btn gold" href="#contact">Enquire about API Services</a></p>
+<p style="margin-top:12px;font-size:.85rem;color:var(--muted)">Service availability and integration requirements are confirmed during consultation.</p>
+<p style="margin-top:14px;font-weight:700">Powered by VR Tech Solutions</p>
+</div>
+<div class="project-visual cloud-project-visual"><div class="cloud-project-scene"><div class="cloud-project-orb">API</div><strong>VR AI CLOUD</strong><small>AI Backend · API Infrastructure</small><div class="cloud-project-flow"><span>APP</span><b>→</b><span>API</span><b>→</b><span>AI</span></div></div><span class="visual-caption">Connecting applications to AI capabilities</span></div>
 </div>
 </div>
 
